@@ -1,57 +1,52 @@
 {
  "venues": {
   "ewha": {
-   "ok": true,
-   "error": null,
-   "failStreak": 0,
+   "ok": false,
+   "error": "RuntimeError: 식당 다섯 곳 모두 메뉴가 없다: ihouse: <urlopen error timed out>; jinsunmi: <urlopen error timed out>; enguni: <urlopen error timed out>; hanuri: <urlopen error timed out>; ehouse: <urlopen error timed out>",
+   "failStreak": 1,
    "lastSuccess": "2026-12-04T20:22:55+09:00",
-   "checkedAt": "2026-12-04T20:22:55+09:00",
-   "days": [
-    "2026-12-04",
-    "2026-12-05",
-    "2026-12-06"
-   ]
+   "checkedAt": "2026-12-05T11:35:46+09:00"
   },
   "hongik": {
-   "ok": true,
-   "error": null,
-   "failStreak": 0,
+   "ok": false,
+   "error": "RuntimeError: 모든 페이지 실패: p=1: stale date 2026-11-30; p=2: stale date 2026-12-01; p=3: stale date 2026-12-02; p=4: stale date 2026-12-03; p=5: stale date 2026-12-04",
+   "failStreak": 1,
    "lastSuccess": "2026-12-04T20:22:55+09:00",
-   "checkedAt": "2026-12-04T20:22:55+09:00",
-   "days": [
-    "2026-12-04"
-   ]
+   "checkedAt": "2026-12-05T11:35:46+09:00"
   },
   "smu": {
    "ok": true,
    "error": null,
    "failStreak": 0,
-   "lastSuccess": "2026-12-04T20:22:55+09:00",
-   "checkedAt": "2026-12-04T20:22:55+09:00",
+   "lastSuccess": "2026-12-05T11:35:46+09:00",
+   "checkedAt": "2026-12-05T11:35:46+09:00",
    "days": [
-    "2026-12-04"
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
    ]
   },
   "snue": {
-   "ok": true,
-   "error": null,
-   "failStreak": 0,
+   "ok": false,
+   "error": "RuntimeError: 오늘 이후 메뉴가 없다 (주차 이동이 없어 이번 주만 보인다)",
+   "failStreak": 1,
    "lastSuccess": "2026-12-04T20:22:55+09:00",
-   "checkedAt": "2026-12-04T20:22:55+09:00",
-   "days": [
-    "2026-12-04"
-   ]
+   "checkedAt": "2026-12-05T11:35:46+09:00"
   },
   "syu": {
    "ok": true,
    "error": null,
    "failStreak": 0,
-   "lastSuccess": "2026-12-04T20:22:55+09:00",
-   "checkedAt": "2026-12-04T20:22:55+09:00",
+   "lastSuccess": "2026-12-05T11:35:46+09:00",
+   "checkedAt": "2026-12-05T11:35:46+09:00",
    "days": [
-    "2026-12-04"
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10"
    ]
   }
  },
- "updated": "2026-12-04T20:22:55+09:00"
+ "updated": "2026-12-05T11:35:46+09:00"
 }
