@@ -279,6 +279,64 @@ def test_legacy_shape_is_frozen():
     assert sorted(run.minify(old).keys()) == ["d", "h", "u"]
 
 
+def test_weekend_skip_vs_real_failure():
+    """주말에 과거 메뉴만 파싱되면 Skip, 평일이거나 파싱 자체가 깨지면 RuntimeError."""
+    orig_get = base.http_get
+    try:
+        # 홍익대: 2026-09-08 샘플
+        sample_hongik = fixture("hongik_0908.html")
+        base.http_get = lambda url, **kw: sample_hongik
+        for today, expected in ((dt.date(2026, 9, 12), base.Skip),
+                                (dt.date(2026, 9, 14), RuntimeError)):
+            try:
+                hongik.fetch(today)
+            except expected:
+                pass
+            else:
+                raise AssertionError(f"hongik {today} should raise {expected.__name__}")
+
+        # 주말이어도 HTML 이 깨졌으면 Skip 이 아니라 RuntimeError
+        base.http_get = lambda url, **kw: "<html>empty</html>"
+        try:
+            hongik.fetch(dt.date(2026, 9, 12))
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("hongik broken html on weekend should raise RuntimeError")
+
+        # 서울교대: 2026-09-14~18 샘플
+        sample_snue = fixture("snue_20260914.html")
+        base.http_get = lambda url, **kw: sample_snue
+        for today, expected in ((dt.date(2026, 9, 19), base.Skip),
+                                (dt.date(2026, 9, 21), RuntimeError)):
+            try:
+                snue.fetch(today)
+            except expected:
+                pass
+            else:
+                raise AssertionError(f"snue {today} should raise {expected.__name__}")
+
+        base.http_get = lambda url, **kw: "<html>empty</html>"
+        try:
+            snue.fetch(dt.date(2026, 9, 19))
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("snue broken html on weekend should raise RuntimeError")
+    finally:
+        base.http_get = orig_get
+
+
+def test_next_fail_streak_by_date():
+    """같은 날 여러 번 실패해도 failStreak 은 하루에 한 번만 오른다."""
+    assert run.next_fail_streak({}, "2026-12-12") == 1
+    assert run.next_fail_streak({"failStreak": 1, "lastFailDate": "2026-12-12"}, "2026-12-12") == 1
+    assert run.next_fail_streak(
+        {"failStreak": 2, "checkedAt": "2026-12-12T21:03:59+09:00"}, "2026-12-12"
+    ) == 2
+    assert run.next_fail_streak({"failStreak": 1, "lastFailDate": "2026-12-12"}, "2026-12-13") == 2
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

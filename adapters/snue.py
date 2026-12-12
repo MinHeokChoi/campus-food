@@ -148,11 +148,14 @@ def parse_page(page, today):
 def fetch(today):
     """이번 주에서 오늘 이후의 날들.
 
-    낼 게 없으면 예외다. 주말이면 이번 주가 전부 과거라 여기로 떨어지는데,
-    다음 주를 부를 방법이 페이지에 없어서 그대로 실패로 둔다 (모듈 주석 참고).
+    주말이면 이번 주가 전부 과거라 오늘 이후 메뉴가 없다. 파싱 자체는 성공했는데
+    과거 날짜뿐이면 Skip 을 던진다 — 러너가 기존 파일을 유지한 채 정상 종료한다.
     """
     page = base.http_get(URL)
-    days = [d for d in parse_page(page, today) if d.date >= today.isoformat()]
+    all_days = parse_page(page, today)
+    days = [d for d in all_days if d.date >= today.isoformat()]
     if not days:
+        if today.weekday() >= 5 and all_days:
+            raise base.Skip("주말 — 이번 주 메뉴만 노출됨")
         raise RuntimeError("오늘 이후 메뉴가 없다 (주차 이동이 없어 이번 주만 보인다)")
     return days

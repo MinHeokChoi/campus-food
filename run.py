@@ -23,7 +23,7 @@ import json
 import os
 import sys
 
-from adapters import REGISTRY
+from adapters import REGISTRY, base
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -183,6 +183,17 @@ def write_venues(stamp):
     write(VENUES_OUT, {"venues": everything}, indent=1)
 
 
+def next_fail_streak(prev, today_iso):
+    """연속 실패 일수. 하루에 여러 번 돌아도 같은 날 실패는 한 번만 센다."""
+    prev_streak = prev.get("failStreak", 0)
+    last_fail_date = prev.get("lastFailDate") or (
+        (prev.get("checkedAt") or "")[:10] if prev_streak > 0 else None
+    )
+    if prev_streak > 0 and last_fail_date == today_iso:
+        return prev_streak
+    return prev_streak + 1
+
+
 def main(argv):
     wanted = argv[1:] or sorted(REGISTRY)
     unknown = [v for v in wanted if v not in REGISTRY]
@@ -191,6 +202,7 @@ def main(argv):
         return 2
 
     now = dt.datetime.now(KST)
+    today_iso = now.date().isoformat()
     stamp = now.replace(microsecond=0).isoformat()
     status = load_status()
     failed = []
@@ -200,16 +212,28 @@ def main(argv):
         prev = status["venues"].get(vid, {})
         try:
             doc = build(mod, now)
+        except base.Skip as e:
+            status["venues"][vid] = {
+                "ok": True,
+                "skipped": True,
+                "error": str(e),
+                "failStreak": 0,
+                "lastSuccess": prev.get("lastSuccess"),
+                "checkedAt": stamp,
+            }
+            print("%s: skip (%s)" % (vid, e))
+            continue
         except Exception as e:  # noqa: BLE001  한 곳이 터져도 나머지는 계속한다
-            streak = prev.get("failStreak", 0) + 1
+            streak = next_fail_streak(prev, today_iso)
             status["venues"][vid] = {
                 "ok": False,
                 "error": "%s: %s" % (type(e).__name__, e),
                 "failStreak": streak,
+                "lastFailDate": today_iso,
                 "lastSuccess": prev.get("lastSuccess"),
                 "checkedAt": stamp,
             }
-            print("%s: %s (연속 %d회)" % (vid, e, streak), file=sys.stderr)
+            print("%s: %s (연속 %d일)" % (vid, e, streak), file=sys.stderr)
             failed.append(vid)
             continue
 

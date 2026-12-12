@@ -40,6 +40,13 @@ class Day:
     meals: list = field(default_factory=list)
 
 
+class Skip(Exception):
+    """사이트는 정상이지만 오늘 이후 올릴 메뉴가 없는 예상된 상태 (예: 주말).
+
+    러너는 기존 파일을 건드리지 않고 정상 스킵으로 처리한다.
+    """
+
+
 def clean(text):
     """HTML 엔티티 복원 + &nbsp; 제거 + 앞뒤 공백 제거."""
     return html.unescape(text).replace("\xa0", " ").strip()

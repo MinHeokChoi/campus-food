@@ -108,10 +108,13 @@ def parse_page(page_html, today):
 def fetch(today):
     """오늘부터의 날들. 파싱 실패한 날은 건너뛰고 나머지를 낸다.
 
+    주말에는 이번 주 평일(월~금) 페이지만 보이다가 전부 과거 날짜로 걸러진다.
+    파싱 자체는 성공했는데 과거 날짜뿐이면 Skip 을 던진다.
     전부 실패하면 예외를 던진다 — 러너가 기존 파일을 건드리지 않게 하려는 것이다.
     """
     days = {}
     errors = []
+    stale = 0
     for p in PAGES:
         try:
             page = base.http_get(URL.format(p=p))
@@ -123,10 +126,13 @@ def fetch(today):
             errors.append(f"p={p}: no menu")
             continue
         if day.date < today.isoformat():
+            stale += 1
             errors.append(f"p={p}: stale date {day.date}")
             continue
         days.setdefault(day.date, day)
 
     if not days:
+        if today.weekday() >= 5 and stale > 0:
+            raise base.Skip("주말 — 이번 주 평일 메뉴만 노출됨")
         raise RuntimeError("모든 페이지 실패: " + "; ".join(errors))
     return [days[k] for k in sorted(days)][:4]
