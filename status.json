@@ -4,52 +4,50 @@
    "ok": true,
    "error": null,
    "failStreak": 0,
-   "lastSuccess": "2026-12-25T11:51:38+09:00",
-   "checkedAt": "2026-12-25T11:51:38+09:00",
+   "lastSuccess": "2026-12-26T09:26:17+09:00",
+   "checkedAt": "2026-12-26T09:26:17+09:00",
    "days": [
-    "2026-12-25",
     "2026-12-26",
     "2026-12-27"
    ]
   },
   "hongik": {
    "ok": true,
-   "error": null,
+   "skipped": true,
+   "error": "주말 — 이번 주 평일 메뉴만 노출됨",
    "failStreak": 0,
    "lastSuccess": "2026-12-25T11:51:38+09:00",
-   "checkedAt": "2026-12-25T11:51:38+09:00",
-   "days": [
-    "2026-12-25"
-   ]
+   "checkedAt": "2026-12-26T09:26:17+09:00"
   },
   "smu": {
    "ok": true,
    "error": null,
    "failStreak": 0,
-   "lastSuccess": "2026-12-25T11:51:38+09:00",
-   "checkedAt": "2026-12-25T11:51:38+09:00",
+   "lastSuccess": "2026-12-26T09:26:17+09:00",
+   "checkedAt": "2026-12-26T09:26:17+09:00",
    "days": [
-    "2026-12-25"
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
    ]
   },
   "snue": {
    "ok": true,
-   "error": null,
+   "skipped": true,
+   "error": "주말 — 이번 주 메뉴만 노출됨",
    "failStreak": 0,
    "lastSuccess": "2026-12-25T11:51:38+09:00",
-   "checkedAt": "2026-12-25T11:51:38+09:00",
-   "days": [
-    "2026-12-25"
-   ]
+   "checkedAt": "2026-12-26T09:26:17+09:00"
   },
   "syu": {
    "ok": false,
    "error": "RuntimeError: 오늘 이후 메뉴가 없다",
-   "failStreak": 1,
-   "lastFailDate": "2026-12-25",
+   "failStreak": 2,
+   "lastFailDate": "2026-12-26",
    "lastSuccess": "2026-12-24T11:58:54+09:00",
-   "checkedAt": "2026-12-25T11:51:38+09:00"
+   "checkedAt": "2026-12-26T09:26:17+09:00"
   }
  },
- "updated": "2026-12-25T11:51:38+09:00"
+ "updated": "2026-12-26T09:26:17+09:00"
 }
